@@ -1,0 +1,339 @@
+/* ==========================================================
+   文化祭 ルールページ 共通スタイル
+   ----------------------------------------------------------
+   配色やフォントサイズを変えたいときは :root の変数をいじると
+   全ページにまとめて反映されます。
+   ========================================================== */
+
+:root {
+  --felt: #0f3d2e;        /* テーブルの緑（見出し・濃い部分） */
+  --felt-dark: #082018;   /* 背景のいちばん濃い緑 */
+  --cream: #f7f3e8;       /* カードの紙の色 */
+  --ink: #1b2420;         /* 本文の文字色 */
+  --gold: #d4af5f;        /* 金のアクセント */
+  --red: #c0362c;         /* ♥♦ と「バースト」用の赤 */
+  --muted: #5c6b63;       /* 補足テキストの灰色 */
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: "Noto Sans JP", system-ui, sans-serif;
+  background: var(--felt-dark);
+  color: var(--ink);
+  line-height: 1.85;
+  font-size: 16px;
+}
+
+.wrap { max-width: 640px; margin: 0 auto; padding: 0 0 56px; }
+
+
+/* ----------------------------------------------------------
+   ヘッダー（各ページ上部の緑のエリア）
+   ---------------------------------------------------------- */
+
+header {
+  position: relative;
+  padding: 46px 24px 40px;
+  text-align: center;
+  color: var(--cream);
+  background: radial-gradient(120% 80% at 50% 0%, #17543e 0%, var(--felt) 55%, var(--felt-dark) 100%);
+  overflow: hidden;
+}
+header::after {
+  content: "";
+  position: absolute; inset: 0;
+  background-image: radial-gradient(rgba(255,255,255,.055) 1px, transparent 1px);
+  background-size: 14px 14px;
+  pointer-events: none;
+}
+
+.suits { font-size: 1.05rem; letter-spacing: .5em; color: var(--gold); opacity: .9; margin-bottom: 14px; }
+.suits .r { color: #e0786c; }
+
+h1 {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(1.9rem, 8.4vw, 2.7rem);
+  margin: 0 0 6px;
+  letter-spacing: .03em;
+  line-height: 1.15;
+}
+
+.ja-title { font-size: 1.02rem; font-weight: 700; letter-spacing: .22em; color: var(--gold); }
+
+.tagline {
+  margin: 22px auto 0;
+  max-width: 23em;
+  font-size: .95rem;
+  line-height: 1.8;
+  color: rgba(247,243,232,.82);
+  position: relative;
+}
+
+.goal {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 9px 20px;
+  border: 1px solid rgba(212,175,95,.55);
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: .92rem;
+  color: var(--gold);
+  letter-spacing: .04em;
+  position: relative;
+}
+
+
+/* ----------------------------------------------------------
+   セクション（クリーム色のカード）
+   ---------------------------------------------------------- */
+
+main { padding: 0 14px; margin-top: -14px; position: relative; }
+
+section {
+  background: var(--cream);
+  border-radius: 16px;
+  padding: 26px 20px 28px;
+  margin-bottom: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.28);
+}
+
+.sec-head { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+
+.num {
+  flex: 0 0 auto;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--felt);
+  color: var(--gold);
+  font-weight: 700;
+  font-size: .95rem;
+  display: grid; place-items: center;
+  font-family: "Playfair Display", serif;
+}
+
+h2 { font-size: 1.22rem; margin: 0; font-weight: 900; letter-spacing: .01em; }
+
+h3 { font-size: .95rem; margin: 24px 0 12px; font-weight: 700; color: var(--felt); letter-spacing: .06em; }
+h3::before { content: "◆ "; color: var(--gold); }
+
+p { margin: 0 0 14px; }
+p:last-child { margin-bottom: 0; }
+
+/* 黄色いマーカー線 */
+.hl { background: linear-gradient(transparent 62%, rgba(212,175,95,.45) 62%); font-weight: 700; }
+
+/* 赤い強調（バーストなど） */
+.bust { color: var(--red); font-weight: 900; }
+
+/* 金の丸がつく箇条書き */
+ul.dots { list-style: none; margin: 0; padding: 0; }
+ul.dots > li { position: relative; padding: 0 0 11px 18px; }
+ul.dots > li:last-child { padding-bottom: 0; }
+ul.dots > li::before {
+  content: ""; position: absolute; left: 2px; top: .78em;
+  width: 6px; height: 6px; border-radius: 50%; background: var(--gold);
+}
+
+
+/* ----------------------------------------------------------
+   番号つきの手順リスト（ゲームの進行）
+   ---------------------------------------------------------- */
+
+ol.steps { list-style: none; margin: 0; padding: 0; counter-reset: s; }
+ol.steps > li { position: relative; counter-increment: s; padding: 0 0 20px 42px; margin: 0; }
+ol.steps > li::before {
+  content: counter(s);
+  position: absolute; left: 0; top: 2px;
+  width: 27px; height: 27px; border-radius: 50%;
+  background: var(--felt); color: var(--cream);
+  font-size: .85rem; font-weight: 700;
+  display: grid; place-items: center;
+}
+ol.steps > li::after {
+  content: ""; position: absolute; left: 13px; top: 33px; bottom: 2px;
+  width: 1px; background: #ddd6c4;
+}
+ol.steps > li:last-child { padding-bottom: 0; }
+ol.steps > li:last-child::after { display: none; }
+
+
+/* ----------------------------------------------------------
+   フッターと「一覧に戻る」リンク
+   ---------------------------------------------------------- */
+
+footer { text-align: center; padding: 30px 24px 10px; color: rgba(247,243,232,.5); font-size: .82rem; line-height: 1.9; }
+footer .f-suits { color: var(--gold); letter-spacing: .4em; font-size: .95rem; opacity: .75; }
+
+.back {
+  display: block; margin: 4px 14px 0;
+  padding: 14px; text-align: center;
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(212,175,95,.3);
+  border-radius: 12px;
+  color: var(--gold); text-decoration: none;
+  font-size: .9rem; font-weight: 700;
+}
+.back:hover { background: rgba(255,255,255,.1); }
+
+
+/* ==========================================================
+   トップページ専用
+   ========================================================== */
+
+.menu { padding: 0 14px; margin-top: -14px; position: relative; display: flex; flex-direction: column; gap: 14px; }
+
+.game-link {
+  display: block;
+  background: var(--cream);
+  border-radius: 16px;
+  padding: 24px 22px;
+  text-decoration: none;
+  color: var(--ink);
+  box-shadow: 0 10px 30px rgba(0,0,0,.28);
+  border-left: 5px solid var(--gold);
+}
+.game-link .en { display: block; font-family: "Playfair Display", serif; font-size: .82rem; letter-spacing: .18em; color: var(--muted); }
+.game-link .jp { display: block; font-size: 1.5rem; font-weight: 900; margin: 2px 0 6px; }
+.game-link .ds { display: block; font-size: .88rem; color: var(--muted); line-height: 1.7; }
+.game-link .go { display: inline-block; margin-top: 12px; font-size: .85rem; font-weight: 700; color: var(--felt); }
+.game-link .go::after { content: " →"; color: var(--gold); }
+
+
+/* ==========================================================
+   ブラックジャック専用
+   ========================================================== */
+
+/* カードの点数表 */
+.pts { display: flex; flex-direction: column; gap: 8px; }
+.pt {
+  display: flex; align-items: center; gap: 14px;
+  background: #fff;
+  border: 1px solid #e3ddcd;
+  border-left: 4px solid var(--felt);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.pt .k { font-weight: 900; font-size: 1.02rem; min-width: 4.6em; letter-spacing: .02em; }
+.pt .v { font-size: .92rem; color: var(--muted); line-height: 1.7; }
+.pt.ace { border-left-color: var(--gold); }
+.pt.ace .k { color: #9a7a22; }
+
+/* 点数の計算例（カードの絵） */
+.ex { margin: 0 0 12px; padding: 14px; background: #fff; border: 1px solid #e3ddcd; border-radius: 12px; }
+.ex:last-child { margin-bottom: 0; }
+.hand { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.card {
+  width: 38px; height: 54px;
+  background: #fff;
+  border: 1px solid #cfc8b6;
+  border-radius: 5px;
+  box-shadow: 0 2px 5px rgba(0,0,0,.12);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  font-weight: 700; font-size: 1.05rem; line-height: 1;
+  color: var(--ink);
+  flex: 0 0 auto;
+}
+.card .s { font-size: .72rem; margin-top: 2px; }
+.card.r { color: var(--red); }
+.eq { font-weight: 700; color: var(--muted); font-size: 1.05rem; margin: 0 3px; }
+.total { font-weight: 900; font-size: 1.12rem; }
+.note { display: block; margin-top: 9px; font-size: .84rem; color: var(--muted); line-height: 1.75; }
+
+/* ヒット / スタンドのハンドサイン */
+.signals { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+.sig {
+  display: flex; gap: 13px; align-items: flex-start;
+  background: #fffdf6;
+  border: 1px dashed var(--gold);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.sig .ic { font-size: 1.45rem; line-height: 1.3; flex: 0 0 auto; }
+.sig .nm { font-weight: 900; display: block; margin-bottom: 2px; }
+.sig .ds { font-size: .89rem; color: var(--muted); line-height: 1.7; }
+
+/* 勝敗の一覧 */
+.results { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+.res {
+  display: flex; gap: 11px; align-items: baseline;
+  padding: 11px 14px;
+  background: var(--felt);
+  color: var(--cream);
+  border-radius: 10px;
+  font-size: .93rem;
+  line-height: 1.7;
+}
+.res .tag { font-weight: 900; color: var(--gold); flex: 0 0 auto; font-size: .88rem; }
+
+
+/* ==========================================================
+   大富豪専用
+   ========================================================== */
+
+/* 参加費と賞金 */
+.fee-lead { margin-bottom: 18px; }
+.chip {
+  display: inline-grid; place-items: center;
+  width: 21px; height: 21px; border-radius: 50%;
+  background: var(--gold); color: var(--felt);
+  font-size: .62rem; font-weight: 900;
+  border: 2px dotted rgba(255,255,255,.75);
+  vertical-align: -4px;
+  margin: 0 1px;
+}
+.prize-grid { display: flex; flex-direction: column; gap: 12px; }
+.pcard { background: #fff; border: 1px solid #e3ddcd; border-radius: 12px; overflow: hidden; }
+.pcard .ph { background: var(--felt); color: var(--cream); padding: 9px 16px; font-weight: 700; font-size: .92rem; letter-spacing: .04em; }
+.prow {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 11px 16px; border-top: 1px solid #efe9d9; font-size: .93rem;
+}
+.prow:first-of-type { border-top: 0; }
+.prow .who { font-weight: 900; flex: 0 0 auto; }
+.prow .who.w1 { color: #9a7a22; }
+.prow .amt { text-align: right; line-height: 1.6; }
+.prow .amt small { display: block; color: var(--muted); font-size: .78rem; }
+.prow.none { color: var(--muted); }
+
+/* カードの強さの並び */
+.ladder-lab { display: flex; justify-content: space-between; font-size: .78rem; color: var(--muted); font-weight: 700; letter-spacing: .08em; margin-bottom: 8px; }
+.ladder {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  padding: 14px; background: #fff; border: 1px solid #e3ddcd; border-radius: 12px;
+  position: relative;
+}
+.ladder::before {
+  content: ""; position: absolute; left: 14px; right: 14px; top: 0; height: 3px;
+  background: linear-gradient(90deg, #cfd8d3, var(--gold));
+  border-radius: 0 0 3px 3px;
+}
+.rank {
+  min-width: 36px; height: 44px;
+  border: 1px solid #cfc8b6; border-radius: 5px;
+  display: grid; place-items: center;
+  font-weight: 700; font-size: 1rem;
+  background: #fff;
+  flex: 1 1 auto;
+}
+.rank.weak { border-color: #b9c6bf; color: var(--muted); }
+.rank.strong { border-color: var(--gold); background: #fffaef; color: #8a6c17; }
+.rank.joker { flex: 1 1 100%; background: var(--felt); color: var(--gold); border-color: var(--felt); font-size: .9rem; letter-spacing: .1em; }
+
+/* 8切り・革命のボックス */
+.lr { background: #fffdf6; border: 1px dashed var(--gold); border-radius: 12px; padding: 16px 16px 14px; margin-bottom: 14px; }
+.lr:last-child { margin-bottom: 0; }
+.lr .nm { display: block; font-weight: 900; font-size: 1.04rem; margin-bottom: 7px; color: var(--felt); }
+.lr .nm .en { font-size: .72rem; color: var(--gold); letter-spacing: .14em; margin-left: 8px; font-weight: 700; }
+.lr ul.dots { margin-top: 10px; font-size: .89rem; color: var(--muted); }
+
+/* 選べるルール */
+.opt { display: flex; flex-direction: column; gap: 8px; }
+.opt .o { background: #fff; border: 1px solid #e3ddcd; border-left: 4px solid var(--gold); border-radius: 10px; padding: 11px 14px; }
+.opt .o b { display: block; font-size: .97rem; font-weight: 900; }
+.opt .o span { font-size: .87rem; color: var(--muted); line-height: 1.7; }
+.caution { margin-top: 16px; padding: 12px 15px; border-radius: 10px; background: var(--felt); color: var(--cream); font-size: .9rem; line-height: 1.75; }

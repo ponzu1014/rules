@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ブラックジャックのルール</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="suits"><span class="r">♥</span> ♠ <span class="r">♦</span> ♣</div>
+    <h1>BLACKJACK</h1>
+    <div class="ja-title">ブラックジャックのルール</div>
+    <p class="tagline">トランプを使い、手札の合計点数を <strong>21</strong> に近づけるゲームです。ディーラーと対戦し、21を超えずに高い点数を目指します。</p>
+    <div class="goal">21を超えたら「バースト」で負け</div>
+  </header>
+
+  <main>
+
+    <section>
+      <div class="sec-head"><div class="num">1</div><h2>カードの数え方</h2></div>
+      <div class="pts">
+        <div class="pt">
+          <div class="k">2 〜 10</div>
+          <div class="v">カードに書かれた数字のまま数えます。</div>
+        </div>
+        <div class="pt">
+          <div class="k">J・Q・K</div>
+          <div class="v">それぞれ <strong>10点</strong> です。</div>
+        </div>
+        <div class="pt ace">
+          <div class="k">A</div>
+          <div class="v"><strong>1点または11点</strong>。合計が21を超えないように、有利な点数で数えます。</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><div class="num">2</div><h2>点数の数え方</h2></div>
+      <p>手札のカードの点数をすべて足して合計します。</p>
+
+      <div class="ex">
+        <div class="hand">
+          <div class="card r">7<span class="s">♦</span></div>
+          <div class="card">8<span class="s">♠</span></div>
+          <span class="eq">=</span>
+          <span class="total">15点</span>
+        </div>
+        <span class="note">7 + 8 = 15</span>
+      </div>
+
+      <div class="ex">
+        <div class="hand">
+          <div class="card">K<span class="s">♣</span></div>
+          <div class="card r">6<span class="s">♥</span></div>
+          <span class="eq">=</span>
+          <span class="total">16点</span>
+        </div>
+        <span class="note">10 + 6 = 16</span>
+      </div>
+
+      <div class="ex">
+        <div class="hand">
+          <div class="card r">A<span class="s">♥</span></div>
+          <div class="card">7<span class="s">♠</span></div>
+          <span class="eq">=</span>
+          <span class="total">18点</span>
+        </div>
+        <span class="note">Aを11点として、11 + 7 = 18</span>
+      </div>
+
+      <div class="ex">
+        <div class="hand">
+          <div class="card">A<span class="s">♠</span></div>
+          <div class="card r">9<span class="s">♦</span></div>
+          <div class="card">5<span class="s">♣</span></div>
+          <span class="eq">=</span>
+          <span class="total">15点</span>
+        </div>
+        <span class="note">Aを11点にすると21を超えるため、<span class="hl">1点として数えます</span>。1 + 9 + 5 = 15</span>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><div class="num">3</div><h2>ゲームの進行</h2></div>
+      <ol class="steps">
+        <li>最初に、各プレイヤーにカードが <strong>2枚ずつ</strong> 配られます。ディーラーには、この時点ではカードを配りません。</li>
+        <li>プレイヤーは順番に自分の合計点数を確認し、カードをもう1枚引く <strong>「ヒット」</strong> か、引かずに止める <strong>「スタンド」</strong> を選びます。</li>
+        <li>
+          行動は手で合図します。
+          <div class="signals">
+            <div class="sig">
+              <div class="ic">👆</div>
+              <div><span class="nm">ヒット（もう1枚引く）</span><span class="ds">指でテーブルを軽く叩いて合図します。</span></div>
+            </div>
+            <div class="sig">
+              <div class="ic">🤚</div>
+              <div><span class="nm">スタンド（引かずに止める）</span><span class="ds">手のひらを下に向けて、左右に振って合図します。</span></div>
+            </div>
+          </div>
+        </li>
+        <li>すべてのプレイヤーの行動が終わったら、<strong>ディーラーにカードを2枚配ります</strong>。</li>
+        <li>ディーラーは合計が <span class="hl">17点以上になるまで</span> カードを引き続けます。17点以上になったら、それ以上引きません。21点を超えた場合は <span class="bust">バースト</span> です。</li>
+        <li>
+          最終的に、21点を超えていない人のうち、点数が高い方が勝ちです。
+          <div class="results">
+            <div class="res"><span class="tag">勝ち</span><span>21点を超えず、ディーラーより点数が高い</span></div>
+            <div class="res"><span class="tag">引き分け</span><span>ディーラーと同点</span></div>
+            <div class="res"><span class="tag">勝ち</span><span>ディーラーがバーストした（自分がバーストしていない場合）</span></div>
+            <div class="res"><span class="tag">負け</span><span>自分が21点を超えてバーストした</span></div>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+  </main>
+
+  <a class="back" href="index.html">ルール一覧にもどる</a>
+
+  <footer>
+    <div class="f-suits">♠ ♥ ♦ ♣</div>
+    楽しく遊んでくださいね
+  </footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大富豪のルール</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="suits"><span class="r">♥</span> ♠ <span class="r">♦</span> ♣</div>
+    <h1>DAIFUGO</h1>
+    <div class="ja-title">大富豪のルール</div>
+    <p class="tagline"><strong>4人</strong>で遊びます。場に出ているカードより強いカードを順番に出していき、手札を早くなくすことを目指します。</p>
+    <div class="goal">いちばん早く手札がなくなった人が勝ち</div>
+  </header>
+
+  <main>
+
+    <section>
+      <div class="sec-head"><div class="num">1</div><h2>参加費と賞金</h2></div>
+      <p class="fee-lead">ゲームを始める前に、4人全員がチップを参加費として支払います。参加費は <strong>1枚か2枚</strong> で、同じゲームの4人は全員同じ枚数を払います。</p>
+
+      <div class="prize-grid">
+        <div class="pcard">
+          <div class="ph">参加費が1枚のとき</div>
+          <div class="prow"><span class="who w1">1位</span><span class="amt"><span class="chip">●</span><span class="chip">●</span><span class="chip">●</span> 3枚を受け取る</span></div>
+          <div class="prow"><span class="who">2位</span><span class="amt"><span class="chip">●</span> 1枚を受け取る<small>払った分が戻る</small></span></div>
+          <div class="prow none"><span class="who">残りの2人</span><span class="amt">受け取りなし</span></div>
+        </div>
+
+        <div class="pcard">
+          <div class="ph">参加費が2枚のとき</div>
+          <div class="prow"><span class="who w1">1位</span><span class="amt"><span class="chip">●</span><span class="chip">●</span><span class="chip">●</span><span class="chip">●</span><span class="chip">●</span><span class="chip">●</span> 6枚を受け取る</span></div>
+          <div class="prow"><span class="who">2位</span><span class="amt"><span class="chip">●</span><span class="chip">●</span> 2枚を受け取る<small>払った分が戻る</small></span></div>
+          <div class="prow none"><span class="who">残りの2人</span><span class="amt">受け取りなし</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><div class="num">2</div><h2>カードの強さ</h2></div>
+      <div class="ladder-lab"><span>弱い</span><span>強い</span></div>
+      <div class="ladder">
+        <div class="rank weak">3</div>
+        <div class="rank weak">4</div>
+        <div class="rank weak">5</div>
+        <div class="rank weak">6</div>
+        <div class="rank">7</div>
+        <div class="rank">8</div>
+        <div class="rank">9</div>
+        <div class="rank">10</div>
+        <div class="rank">J</div>
+        <div class="rank">Q</div>
+        <div class="rank strong">K</div>
+        <div class="rank strong">A</div>
+        <div class="rank strong">2</div>
+        <div class="rank joker">JOKER</div>
+      </div>
+      <ul class="dots" style="margin-top:16px">
+        <li>いちばん弱いのは <strong>3</strong>、いちばん強いのは <strong>2</strong> です。</li>
+        <li><strong>ジョーカー</strong>は最も強いカードです。1枚で出すとどんなカードにも勝ちます。また、ペアや4枚組をつくるとき、好きな数字の代わりとして混ぜることもできます。</li>
+        <li>マーク（♠♥♦♣）による強さの違いはありません。</li>
+      </ul>
+    </section>
+
+    <section>
+      <div class="sec-head"><div class="num">3</div><h2>カードの出し方</h2></div>
+      <ul class="dots">
+        <li>自分の番では、場に出ているカードより <strong>強いカード</strong> を出します。</li>
+        <li>出すときは、場に出ているカードと <strong>同じ枚数</strong> にします。1枚に対しては1枚、2枚組に対しては2枚で出します。</li>
+        <li>2枚組、3枚組は、同じ数字をその枚数そろえたものです。例えば「7が2枚」に対しては、「Kが2枚」のように同じ数字のペアで、より強いものを出します。</li>
+        <li>出せるカードがないとき、または出したくないときは <strong>「パス」</strong> と言います。パスをしても、次に場が流れればまた出せるようになります。</li>
+      </ul>
+    </section>
+
+    <section>
+      <div class="sec-head"><div class="num">4</div><h2>ゲームの進行</h2></div>
+      <ol class="steps">
+        <li>カードをよく混ぜ、<span class="hl">1人10枚ずつ</span>配ります。残ったカードは裏向きのまま脇に置き、誰も見ません。</li>
+        <li>最初に出す人（親）は、じゃんけんで決めます。</li>
+        <li>親は、手札から好きなカードを場に出します。1枚でも、2枚組でも構いません。</li>
+        <li>左回りに順番がまわります。それぞれ、場のカードより強いカードを同じ枚数で出すか、パスをします。</li>
+        <li>自分以外の3人がパスをしたら、場に出ているカードを片づけます。これを <strong>「場が流れる」</strong> と言います。最後にカードを出した人が、新しく親になって好きなカードを出します。</li>
+        <li>手札がなくなった人は <strong>「抜け」</strong> です。抜けた順に1位、2位となります。</li>
+        <li><span class="hl">2位が決まった時点で、そのゲームは終わり</span>です。残りの2人の順位は決めません。</li>
+      </ol>
+    </section>
+
+    <section>
+      <div class="sec-head"><div class="num">5</div><h2>ローカルルール</h2></div>
+      <p>この2つは、最初から使うルールです。</p>
+
+      <div class="lr">
+        <span class="nm">8切り<span class="en">HACHI-GIRI</span></span>
+        8のカードを出すと、その時点で場が流れます。出した人がそのまま続けて、好きなカードを新しく出せます。「8が2枚」のように複数枚で出したときも同じです。
+      </div>
+
+      <div class="lr">
+        <span class="nm">革命<span class="en">KAKUMEI</span></span>
+        同じ数字のカードを <strong>4枚</strong> そろえて出すと「革命」が起こり、カードの強さが <span class="hl">逆転</span> します。革命中は3がいちばん強く、2がいちばん弱くなります。ジョーカーは革命中も最強のままです。
+        <ul class="dots">
+          <li>ジョーカーを混ぜた4枚（例：7・7・7・ジョーカー）でも革命になります。</li>
+          <li>革命中にもう一度4枚組が出ると「革命返し」となり、強さは元に戻ります。</li>
+          <li>8切りは革命中もそのまま使えます。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><div class="num">6</div><h2>お客さま同士で決めるルール</h2></div>
+      <p>上の2つ以外のルールは、ゲームを始める前に4人で相談して自由に決められます。よく使われるものを挙げておきますので、やりたいものを選んでください。</p>
+      <div class="opt">
+        <div class="o"><b>階段（かいだん）</b><span>同じマークで数字が3つ以上続いていれば、まとめて出せる（♠4・♠5・♠6 など）。</span></div>
+        <div class="o"><b>しばり</b><span>場に出たカードと同じマークが続いたら、それ以降はそのマークしか出せなくなる。</span></div>
+        <div class="o"><b>10捨て（じゅうすて）</b><span>10を出したら、手札から好きなカードを1枚捨てられる。</span></div>
+        <div class="o"><b>Jバック（イレブンバック）</b><span>Jを出すと、その場が流れるまでカードの強さが逆転する。</span></div>
+        <div class="o"><b>スペードの3返し</b><span>ジョーカー1枚に対して、♠の3だけは勝てる。</span></div>
+        <div class="o"><b>反則あがり</b><span>最後の1枚が2・ジョーカー・8のときは上がったことにならず、その回は賞金を受け取れない。</span></div>
+      </div>
+      <div class="caution">決めたルールは、ゲームの途中では変えないようにしてください。</div>
+    </section>
+
+  </main>
+
+  <a class="back" href="index.html">ルール一覧にもどる</a>
+
+  <footer>
+    <div class="f-suits">♠ ♥ ♦ ♣</div>
+    楽しく遊んでくださいね
+  </footer>
+
+</div>
+</body>
+</html>
