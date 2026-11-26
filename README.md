@@ -23,20 +23,35 @@ JavaScriptは使っていません。HTMLとCSSだけの静的サイトです。
 
 main ブランチに push するたびに、自動で反映されます。
 
-## QRコードの作り直し
+## 公開先URL
 
-公開先のURLが決まったら、`qr/generate.py` の `BASE_URL` を書き換えて実行します。
+- トップ: https://ponzu1014.github.io/rules/
+- ブラックジャック: https://ponzu1014.github.io/rules/blackjack.html
+- 大富豪: https://ponzu1014.github.io/rules/daifugo.html
+
+## QRコード
+
+`qr/` に生成済みのPNGが入っています。そのまま印刷して使えます。
+
+| ファイル | 内容 |
+| --- | --- |
+| `qr/blackjack-poster.png` | ブラックジャックの印刷用ポスター（B5 / 200dpi） |
+| `qr/daifugo-poster.png` | 大富豪の印刷用ポスター（B5 / 200dpi） |
+| `qr/blackjack.png` | QRコード単体 |
+| `qr/daifugo.png` | QRコード単体 |
+
+作り直したいときは、`qr/generate.py` を実行します。
 
 ```bash
 pip install segno pillow
 python qr/generate.py
 ```
 
-`qr/` フォルダに、QRコード単体とA4の印刷用ポスターが4つ生成されます。
-印刷用ポスターはそのままA4で印刷して、受付やテーブルに置けます。
+用紙サイズを変えたいときは、スクリプト先頭の `PAPER` を `"B5"` か `"A4"` に書き換えてください。
+レイアウトは用紙に合わせて自動で拡大・縮小されます。
 
 URLを変えない限りQRコードは作り直す必要がないので、
-ルールの文章を直すだけなら push するだけで済みます。
+ルールの文章を直すだけなら push するだけで済みます。印刷したQRもそのまま使えます。
 
 ## ルールの文章を直すとき
 
